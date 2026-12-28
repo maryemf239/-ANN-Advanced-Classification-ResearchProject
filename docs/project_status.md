@@ -32,11 +32,11 @@ Status of every item the professor asked for, checked against the team's final n
 
 | Notebook | Problem | Fix |
 |---|---|---|
-| `members/1_reproduction_taguchi_rl` | Written **in French** (markdown and plot labels); the deliverables must be in English | Translate the markdown cells and labels (the code itself does not change) |
-| `members/4_adaboost_ann_ensembles` | The uploaded version **had never been run** (0 outputs) | Executed version included here; the member must check the outputs and update the text of the "kept / pending" decisions |
-| `members/3_ann_optuna_gb_xgboost/ANN_Optuna` | Claims 98.84 % from **one** 70/15/15 split (baseline 100 %): optimistic | In the defence, quote the shared-protocol result from `benchmark_summary.csv` instead |
-| `members/2_deep_ann_keras` | 98.72 % from 30 runs on **one** split; text mentions lr 0.01 in one place and 0.1 in another | Quote the shared-protocol result; fix the learning-rate sentence |
-| `00_final_comparison_robustness_xai/01_RandomForest_Stacking_Comparison` | Interpretation point 5 still describes the old tuned-RF numbers (Colab run gave recall 93.81 %) | Update the sentence with the Colab numbers |
+| `members/1_reproduction_taguchi_rl` (Narimene) | Written **in French** (markdown and plot labels); the deliverables must be in English | Translate the markdown cells and labels (the code itself does not change) |
+| `members/4_adaboost_ann_ensembles` (Rabii) | The uploaded version **had never been run** (0 outputs) | Executed version included here; the member must check the outputs and update the text of the "kept / pending" decisions |
+| `members/3_ann_optuna_gb_xgboost/ANN_Optuna` (Rayen) | Claims 98.84 % from **one** 70/15/15 split (baseline 100 %): optimistic | In the defence, quote the shared-protocol result from `benchmark_summary.csv` instead |
+| `members/2_deep_ann_keras` (Mariem) | 98.72 % from 30 runs on **one** split; text mentions lr 0.01 in one place and 0.1 in another | Quote the shared-protocol result; fix the learning-rate sentence |
+| `00_final_comparison_robustness_xai/01_RandomForest_Stacking_Comparison` (Safa) | Interpretation point 5 still describes the old tuned-RF numbers (Colab run gave recall 93.81 %) | Update the sentence with the Colab numbers |
 | `archive_week11/Week11_AdaBoost` and `Week11_Reproduction` | Not (fully) executed | Kept only as history; not used for any result |
 
 ## D. Before the defence (everyone)

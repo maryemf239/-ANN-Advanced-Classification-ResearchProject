@@ -5,7 +5,7 @@ complete WDBC data, but lets every model handle the missing-value robustness tes
 Models that are sensitive to the scale of the features also get a StandardScaler. All
 preprocessing is therefore learned on the training folds only (no data leakage).
 
-`MODEL_INFO` records, for each model, its family, owner, source notebook and settings, so that the
+`MODEL_INFO` records, for each model, its family, the team member who built it and its settings, so that the
 results tables can show where every number comes from.
 """
 import numpy as np
@@ -215,21 +215,21 @@ def build_models(include_keras=True):
 
 
 MODEL_INFO = {
-    "ANN 1x15 (paper)": ("ANN", "Reproduction", "Reference: 1 hidden layer x 15, sigmoid (Rahman et al., 2021)"),
-    "ANN Taguchi L9 / RL": ("ANN", "Reproduction / Taguchi / RL", "20 sigmoid neurons, alpha 0.1, lr 0.0003 (Taguchi L9 optimum; most often chosen by the RL agent)"),
-    "ANN Optuna": ("ANN", "Gradient Boosting / XGBoost + Optuna", "2 layers (128, 64), ReLU, Adam, lr 3.0e-4, alpha 6.1e-6, batch 16 (Optuna TPE, 30 trials)"),
-    "ANN deep + Dropout (Keras)": ("ANN", "Deep ANN (Keras)", "2 layers (30, 15), ReLU, Dropout 0.414, SGD lr 0.00889, batch 16, 100 epochs (Random Search)"),
-    "10 ANNs averaged": ("ANN ensemble", "AdaBoost + ANN ensembles", "Soft voting of 10 ANNs (15 ReLU neurons), different random starts"),
-    "10 bagged ANNs": ("ANN ensemble", "AdaBoost + ANN ensembles", "Bagging of 10 ANNs (15 ReLU neurons) on bootstrap samples"),
-    "ANN top-10 features": ("ANN", "Bagging + feature selection", "Paper ANN on the 10 best features (ANOVA F, selected inside each fold)"),
-    "ANN decorrelated features": ("ANN", "Bagging + feature selection", "Paper ANN without redundant features (|corr| > 0.95, inside each fold)"),
-    "Robust ANN (ours)": ("ANN", "Robustness / comparison / XAI", "Paper ANN trained with 5 noisy (0.3 std) and 10%-masked copies per patient"),
-    "Logistic Regression": ("Linear reference", "Comparison", "Default settings, max_iter 5000"),
-    "SVM (RBF)": ("Kernel reference", "Comparison", "RBF kernel, default C and gamma"),
-    "Bagging (100 trees)": ("Tree ensemble", "Bagging", "100 unpruned trees (B0)"),
-    "Random Forest": ("Tree ensemble", "Comparison (Random Forest)", "300 trees, default settings"),
-    "AdaBoost (200 stumps)": ("Tree ensemble", "AdaBoost", "200 decision stumps (A2)"),
-    "Gradient Boosting": ("Tree ensemble", "Gradient Boosting / XGBoost", "Default settings"),
-    "XGBoost (tuned)": ("Tree ensemble", "Gradient Boosting / XGBoost", "200 trees, depth 4, lr 0.1 (Grid Search)"),
-    "Stacking (ANN+RF+XGB+SVM)": ("Stacking", "Comparison (Stacking)", "Paper ANN + Random Forest + XGBoost + SVM, Logistic Regression meta-model, internal 5-fold"),
+    "ANN 1x15 (paper)": ("ANN", "Narimene", "Reference: 1 hidden layer x 15, sigmoid (Rahman et al., 2021)"),
+    "ANN Taguchi L9 / RL": ("ANN", "Narimene", "20 sigmoid neurons, alpha 0.1, lr 0.0003 (Taguchi L9 optimum; most often chosen by the RL agent)"),
+    "ANN Optuna": ("ANN", "Rayen", "2 layers (128, 64), ReLU, Adam, lr 3.0e-4, alpha 6.1e-6, batch 16 (Optuna TPE, 30 trials)"),
+    "ANN deep + Dropout (Keras)": ("ANN", "Mariem", "2 layers (30, 15), ReLU, Dropout 0.414, SGD lr 0.00889, batch 16, 100 epochs (Random Search)"),
+    "10 ANNs averaged": ("ANN ensemble", "Rabii", "Soft voting of 10 ANNs (15 ReLU neurons), different random starts"),
+    "10 bagged ANNs": ("ANN ensemble", "Rabii", "Bagging of 10 ANNs (15 ReLU neurons) on bootstrap samples"),
+    "ANN top-10 features": ("ANN", "Amine", "Paper ANN on the 10 best features (ANOVA F, selected inside each fold)"),
+    "ANN decorrelated features": ("ANN", "Amine", "Paper ANN without redundant features (|corr| > 0.95, inside each fold)"),
+    "Robust ANN (ours)": ("ANN", "Safa", "Paper ANN trained with 5 noisy (0.3 std) and 10%-masked copies per patient"),
+    "Logistic Regression": ("Linear reference", "Safa", "Default settings, max_iter 5000"),
+    "SVM (RBF)": ("Kernel reference", "Safa", "RBF kernel, default C and gamma"),
+    "Bagging (100 trees)": ("Tree ensemble", "Amine", "100 unpruned trees (B0)"),
+    "Random Forest": ("Tree ensemble", "Safa", "300 trees, default settings"),
+    "AdaBoost (200 stumps)": ("Tree ensemble", "Rabii", "200 decision stumps (A2)"),
+    "Gradient Boosting": ("Tree ensemble", "Rayen", "Default settings"),
+    "XGBoost (tuned)": ("Tree ensemble", "Rayen", "200 trees, depth 4, lr 0.1 (Grid Search)"),
+    "Stacking (ANN+RF+XGB+SVM)": ("Stacking", "Safa", "Paper ANN + Random Forest + XGBoost + SVM, Logistic Regression meta-model, internal 5-fold"),
 }

@@ -2,7 +2,7 @@
 
 Outputs (results/tables, results/figures):
 - benchmark_folds.csv        one row per model x seed x fold (clean metrics + robustness check)
-- benchmark_summary.csv      mean ± std over the test folds, with family, owner and settings
+- benchmark_summary.csv      mean ± std over the test folds, with family, member and settings
 - significance_vs_paper.csv  corrected t-tests against the paper's ANN, Holm-adjusted
 - reproduction_h1.csv        the paper's ANN vs the published numbers (RQ1 / H1)
 - robustness_check.csv       accuracy and recall under noise and missing values, for every model
@@ -36,7 +36,7 @@ R.to_csv(TAB / "benchmark_folds.csv", index=False)
 
 # ---------------- summary table ----------------
 S = summary_table(R)
-info = pd.DataFrame(MODEL_INFO, index=["family", "owner", "settings"]).T
+info = pd.DataFrame(MODEL_INFO, index=["family", "member", "settings"]).T
 S = info.reindex(S.index).join(S)
 S.to_csv(TAB / "benchmark_summary.csv")
 pd.set_option("display.width", 250)

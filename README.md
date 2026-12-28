@@ -15,25 +15,25 @@ permutation importance.
 
 ## Main results (stratified 10-fold CV × 5 seeds = 50 test folds, same folds for every model)
 
-| Model | Family | Accuracy (%) | Malignant recall (%) | ROC-AUC (%) | Accuracy drop, noise 1 std (pts) |
-|---|---|---|---|---|---|
-| **Stacking (ANN + RF + XGB + SVM)** | Stacking | **98.17 ± 1.81** | **96.52 ± 4.13** | 99.55 | −6.76 |
-| Logistic Regression | Reference | 98.03 ± 1.83 | 96.43 ± 4.70 | 99.53 | −7.14 |
-| **Robust ANN (ours)** | ANN | **97.89 ± 1.70** | 96.14 ± 4.00 | 99.47 | −6.96 |
-| ANN Taguchi L9 / RL | ANN | 97.86 ± 2.01 | 95.51 ± 5.32 | 99.51 | −5.94 |
-| SVM (RBF) | Reference | 97.79 ± 1.73 | 96.14 ± 4.32 | 99.59 | −8.76 |
-| ANN Optuna (128, 64) | ANN | 97.75 ± 1.63 | 95.65 ± 3.92 | 99.37 | −8.51 |
-| 10 bagged ANNs | ANN ensemble | 97.72 ± 1.82 | 96.33 ± 3.94 | 99.55 | −6.47 |
-| ANN 1 × 15 (paper) | ANN | 97.65 ± 1.93 | 95.87 ± 4.61 | 99.53 | −6.37 |
-| 10 ANNs averaged | ANN ensemble | 97.61 ± 1.87 | 95.96 ± 4.43 | 99.54 | −6.96 |
-| AdaBoost (200 stumps) | Tree ensemble | 97.54 ± 1.91 | 95.19 ± 4.62 | 99.50 | −12.27 |
-| ANN deep + Dropout (Keras) | ANN | 97.05 ± 2.14 | 95.50 ± 4.72 | 99.48 | −5.53 |
-| XGBoost (tuned) | Tree ensemble | 96.94 ± 2.21 | 94.44 ± 4.92 | 99.36 | −10.69 |
-| ANN decorrelated features | ANN | 96.87 ± 2.25 | 94.83 ± 5.64 | 99.40 | −8.79 |
-| Gradient Boosting | Tree ensemble | 96.56 ± 2.35 | 94.36 ± 4.64 | 99.16 | −15.15 |
-| Random Forest | Tree ensemble | 96.06 ± 2.20 | 93.32 ± 4.34 | 99.08 | −7.39 |
-| Bagging (100 trees) | Tree ensemble | 96.03 ± 2.86 | 93.43 ± 5.84 | 98.86 | −11.08 |
-| ANN top-10 features | ANN | 93.46 ± 2.99 | 91.73 ± 5.80 | 98.57 | −3.80 |
+| Model | Family | Member | Accuracy (%) | Malignant recall (%) | ROC-AUC (%) | Accuracy drop, noise 1 std (pts) |
+|---|---|---|---|---|---|---|
+| **Stacking (ANN + RF + XGB + SVM)** | Stacking | Safa | **98.17 ± 1.81** | **96.52 ± 4.13** | 99.55 | −6.76 |
+| Logistic Regression | Reference | Safa | 98.03 ± 1.83 | 96.43 ± 4.70 | 99.53 | −7.14 |
+| **Robust ANN (ours)** | ANN | Safa | **97.89 ± 1.70** | 96.14 ± 4.00 | 99.47 | −6.96 |
+| ANN Taguchi L9 / RL | ANN | Narimene | 97.86 ± 2.01 | 95.51 ± 5.32 | 99.51 | −5.94 |
+| SVM (RBF) | Reference | Safa | 97.79 ± 1.73 | 96.14 ± 4.32 | 99.59 | −8.76 |
+| ANN Optuna (128, 64) | ANN | Rayen | 97.75 ± 1.63 | 95.65 ± 3.92 | 99.37 | −8.51 |
+| 10 bagged ANNs | ANN ensemble | Rabii | 97.72 ± 1.82 | 96.33 ± 3.94 | 99.55 | −6.47 |
+| ANN 1 × 15 (paper) | ANN | Narimene | 97.65 ± 1.93 | 95.87 ± 4.61 | 99.53 | −6.37 |
+| 10 ANNs averaged | ANN ensemble | Rabii | 97.61 ± 1.87 | 95.96 ± 4.43 | 99.54 | −6.96 |
+| AdaBoost (200 stumps) | Tree ensemble | Rabii | 97.54 ± 1.91 | 95.19 ± 4.62 | 99.50 | −12.27 |
+| ANN deep + Dropout (Keras) | ANN | Mariem | 97.05 ± 2.14 | 95.50 ± 4.72 | 99.48 | −5.53 |
+| XGBoost (tuned) | Tree ensemble | Rayen | 96.94 ± 2.21 | 94.44 ± 4.92 | 99.36 | −10.69 |
+| ANN decorrelated features | ANN | Amine | 96.87 ± 2.25 | 94.83 ± 5.64 | 99.40 | −8.79 |
+| Gradient Boosting | Tree ensemble | Rayen | 96.56 ± 2.35 | 94.36 ± 4.64 | 99.16 | −15.15 |
+| Random Forest | Tree ensemble | Safa | 96.06 ± 2.20 | 93.32 ± 4.34 | 99.08 | −7.39 |
+| Bagging (100 trees) | Tree ensemble | Amine | 96.03 ± 2.86 | 93.43 ± 5.84 | 98.86 | −11.08 |
+| ANN top-10 features | ANN | Amine | 93.46 ± 2.99 | 91.73 ± 5.80 | 98.57 | −3.80 |
 
 Key findings (details and hypothesis verdicts in [`docs/results_summary.md`](docs/results_summary.md)):
 - **Reproduction (H1 supported)**: the paper's ANN reaches 97.65 % (95 % CI [97.45, 97.84]); 98.8 % is reached in only
@@ -107,7 +107,16 @@ UCI Machine Learning Repository. https://doi.org/10.24432/C5DW2B — 569 patient
 
 ## Team
 
-See [`docs/contributions.md`](docs/contributions.md) for each member's role, best model and result.
+| Member | Part of the project |
+|---|---|
+| **Narimene** | Reproduction of the paper, Taguchi L9 + S/N ratio, reinforcement learning (REINFORCE) |
+| **Mariem** | Deep ANN with Keras (2 hidden layers + Dropout), Random Search, BatchNorm, SHAP |
+| **Rayen** | Gradient Boosting, XGBoost, ANN tuned with Optuna |
+| **Rabii** | AdaBoost, ensembles of ANNs (10 averaged / 10 bagged) |
+| **Amine** | Bagging, ANN with feature selection (top-10 / decorrelated features) |
+| **Safa** | Shared evaluation protocol, Random Forest, Stacking, robustness-aware ANN (original contribution), group comparison, XAI |
+
+Each member's best model and result: [`docs/contributions.md`](docs/contributions.md).
 
 ## License
 
