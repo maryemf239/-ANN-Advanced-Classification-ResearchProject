@@ -9,7 +9,7 @@ reported *in the member's notebook* (development result, often on one split) and
 | Member | Role | Notebook(s) | Best ANN (shared protocol) | Best other model (shared protocol) |
 |---|---|---|---|---|
 | **Narimene** | Reproduction, Taguchi L9, reinforcement learning | `notebooks/members/1_reproduction_taguchi_rl/` | ANN Taguchi L9 / RL: **97.86 ± 2.01 %**, best specificity 99.27 % | – (RL agent, optional part) |
-| **Mariem** | Deep ANN (Keras), Random Search, BatchNorm, SHAP | `notebooks/members/2_deep_ann_keras/` | ANN deep + Dropout: **97.05 ± 2.14 %**, smallest accuracy drop under noise among the full-feature ANNs (−5.5 pts) | – |
+| **Mariem** | Deep ANN (Keras), Random Search, BatchNorm, SHAP | `notebooks/members/2_deep_ann_keras/` | Notebook: **98.33 %** (Step 5) and **98.72 %** (Random Search), 30 runs on one split. Shared protocol: 97.43 % (Step 5) / 97.05 % (Random Search, most noise-resistant full-feature ANN, −5.5 pts) | – |
 | **Rayen** | Gradient Boosting / XGBoost, ANN tuned with Optuna | `notebooks/members/3_ann_optuna_gb_xgboost/` | ANN Optuna: **97.75 ± 1.63 %** (smallest std of all ANNs) | XGBoost tuned 96.94 %, Gradient Boosting 96.56 % |
 | **Rabii** | AdaBoost, ensembles of ANNs | `notebooks/members/4_adaboost_ann_ensembles/` | 10 bagged ANNs: **97.72 ± 1.82 %**, recall 96.33 % | AdaBoost 200 stumps 97.54 % (best tree ensemble) |
 | **Amine** | Bagging, ANN with feature selection | `notebooks/members/5_bagging_feature_selection/` | ANN decorrelated features: **96.87 ± 2.25 %** (about 23 of 30 features kept) | Bagging 100 trees 96.03 % |
@@ -27,9 +27,18 @@ Reference for everyone: the paper's ANN (1 × 15 sigmoid) reaches **97.65 ± 1.9
 - To do: translate the notebook to English.
 
 ### Mariem – Deep ANN (Keras)
-- 2 hidden layers (30, 15), ReLU, Dropout 0.414, SGD lr 0.00889, batch 16 (Random Search over learning rate and dropout).
-- Notebook result: 98.72 ± 0.88 % over 30 runs **on one split**; 5-fold CV 97.52 ± 1.73 %.
-- Shared protocol: 97.05 % – depth does not help on 569 patients (supports H4), but dropout makes it the most noise-resistant full-feature ANN.
+- 2 hidden layers (30, 15), ReLU, softmax output, SGD, batch 16, 100 epochs; tuned step by step, then with Random Search.
+- Two final versions in her notebook (both evaluated with 30 runs on the same 70/15/15 split):
+
+| Version | Settings | Her notebook (30 runs, one split) | Shared protocol (50 folds) |
+|---|---|---|---|
+| Step 5 – optimized ANN (Week 11) | lr 0.1, Dropout 0.4 | **98.33 ± 0.66 %**, recall 95.94 % | 97.43 ± 1.82 %, recall 96.24 %, noise-1 drop −8.2 pts |
+| Week 12 – Random Search | lr 0.00889, Dropout 0.414 | **98.72 ± 0.88 %**, recall 96.56 % | 97.05 ± 2.14 %, recall 95.50 %, noise-1 drop −5.5 pts |
+
+- Her 5-fold cross-validation of the Random Search version: 97.52 ± 1.73 %.
+- The two versions are not significantly different under the shared protocol (+0.38 pt, p = 0.61). The Step 5 version
+  is slightly more accurate and has a better recall; the Random Search version is much more resistant to noise.
+- Depth does not beat the 1-layer paper ANN (97.65 %) on 569 patients (supports H4).
 
 ### Rayen – Gradient Boosting, XGBoost, ANN + Optuna
 - Optuna (TPE): 2 layers (128, 64), ReLU, Adam, lr 3.0e-4, alpha 6.1e-6, batch 16.
