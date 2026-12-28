@@ -45,6 +45,11 @@ Key findings (details and hypothesis verdicts in [`docs/results_summary.md`](doc
 - **XAI**: every model relies mostly on size/shape features (radius, perimeter, area, concavity), but the ANN and
   the trees rank individual features differently.
 
+## Start here
+
+Open **[`notebooks/00_Final_Project_Notebook.ipynb`](notebooks/00_Final_Project_Notebook.ipynb)**: it presents every
+member's work, the best result of each, the final comparison, robustness, XAI, the results we retain, and a live demo.
+
 ## Repository structure
 
 ```
@@ -60,6 +65,7 @@ Key findings (details and hypothesis verdicts in [`docs/results_summary.md`](doc
 │   ├── 01_eda.py            02_benchmark.py   03_robustness.py   04_xai.py   05_split_ratios.py
 │   └── run_all.py           runs them all (add --fast for a quick check)
 ├── notebooks/
+│   ├── 00_Final_Project_Notebook.ipynb      ← common notebook: everyone's work + final decision + demo
 │   ├── 00_final_comparison_robustness_xai/   final notebooks: RF + stacking + comparison, robust ANN, group comparison + XAI
 │   ├── members/             each member's final notebook (best version of their ANN / ensemble)
 │   └── archive_week11/      earlier versions, kept for history only

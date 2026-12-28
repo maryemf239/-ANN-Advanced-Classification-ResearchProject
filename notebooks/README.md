@@ -1,5 +1,12 @@
 # Notebooks
 
+**Start here: [`00_Final_Project_Notebook.ipynb`](00_Final_Project_Notebook.ipynb)** – the team's common notebook:
+one section per member (what they did, best version, result, what we retain), the final comparison of all models
+under the same protocol, robustness, XAI, the final decision on the results we keep, and a live demo.
+It reads the saved results in `results/` (runs in ~20 s); set `RUN_EXPERIMENTS = True` to recompute everything.
+
+## All notebooks
+
 | Folder | Notebook | What it contains | Best result inside |
 |---|---|---|---|
 | `00_final_comparison_robustness_xai/` (Safa) | `01_RandomForest_Stacking_Comparison.ipynb` | EDA, shared evaluation function, Random Forest, Stacking, comparison of all Week 11 models | Stacking 98.17 % |
