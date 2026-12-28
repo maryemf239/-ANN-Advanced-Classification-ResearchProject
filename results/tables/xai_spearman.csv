@@ -1,0 +1,5 @@
+,ANN 1x15 (paper),Robust ANN (ours),Random Forest,XGBoost (tuned)
+ANN 1x15 (paper),1.0,0.83,0.75,0.25
+Robust ANN (ours),0.83,1.0,0.72,0.52
+Random Forest,0.75,0.72,1.0,0.57
+XGBoost (tuned),0.25,0.52,0.57,1.0

@@ -1,0 +1,7 @@
+,"paper (Rahman et al., 2021)",our reproduction (mean ± std over folds)
+accuracy,98.8,97.65 ± 1.93
+malignant recall,see paper (positive class = benign there),95.87 ± 4.61
+benign recall (specificity),see paper,98.71 ± 1.90
+95% CI of mean accuracy (seed means),,"[97.45, 97.84]"
+share of test folds >= 98.8 %,,22%
+H1 verdict,,supported (98.8 % is optimistic)

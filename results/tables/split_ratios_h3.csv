@@ -1,0 +1,6 @@
+partition,test_patients,mean_accuracy,std_accuracy,mean_recall,std_recall
+50/25/25,143.0,97.53,1.13,95.72,2.42
+60/20/20,114.0,97.51,1.11,95.77,2.57
+70/15/15,86.0,97.29,1.51,95.0,3.54
+80/10/10,57.0,97.54,1.82,94.76,4.39
+Kruskal-Wallis on accuracy,,0.175,0.9816,,

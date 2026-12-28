@@ -1,0 +1,11 @@
+,,abs_correlation
+radius_mean,perimeter_mean,0.998
+radius_worst,perimeter_worst,0.994
+radius_mean,area_mean,0.987
+perimeter_mean,area_mean,0.987
+radius_worst,area_worst,0.984
+perimeter_worst,area_worst,0.978
+radius_se,perimeter_se,0.973
+perimeter_mean,perimeter_worst,0.97
+radius_mean,radius_worst,0.97
+perimeter_mean,radius_worst,0.969

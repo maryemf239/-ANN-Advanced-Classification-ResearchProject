@@ -1,0 +1,18 @@
+model,family,owner,settings,accuracy,precision,recall,specificity,f1,roc_auc,pr_auc,fit_time (s)
+Stacking (ANN+RF+XGB+SVM),Stacking,Comparison (Stacking),"Paper ANN + Random Forest + XGBoost + SVM, Logistic Regression meta-model, internal 5-fold",98.17 ± 1.81,98.61 ± 2.54,96.52 ± 4.13,99.16 ± 1.52,97.49 ± 2.51,99.55 ± 0.8,99.47 ± 0.88,16.316
+Logistic Regression,Linear reference,Comparison,"Default settings, max_iter 5000",98.03 ± 1.83,98.35 ± 2.4,96.43 ± 4.7,98.99 ± 1.48,97.3 ± 2.59,99.53 ± 0.88,99.43 ± 0.95,0.017
+Robust ANN (ours),ANN,Robustness / comparison / XAI,Paper ANN trained with 5 noisy (0.3 std) and 10%-masked copies per patient,97.89 ± 1.7,98.26 ± 2.71,96.14 ± 4.0,98.93 ± 1.69,97.12 ± 2.35,99.47 ± 0.92,99.37 ± 1.05,4.489
+ANN Taguchi L9 / RL,ANN,Reproduction / Taguchi / RL,"20 sigmoid neurons, alpha 0.1, lr 0.0003 (Taguchi L9 optimum; most often chosen by the RL agent)",97.86 ± 2.01,98.79 ± 2.06,95.51 ± 5.32,99.27 ± 1.24,97.03 ± 2.89,99.51 ± 0.88,99.41 ± 0.98,1.446
+SVM (RBF),Kernel reference,Comparison,"RBF kernel, default C and gamma",97.79 ± 1.73,97.97 ± 2.65,96.14 ± 4.32,98.77 ± 1.61,96.97 ± 2.44,99.59 ± 0.77,99.49 ± 0.85,0.058
+ANN Optuna,ANN,Gradient Boosting / XGBoost + Optuna,"2 layers (128, 64), ReLU, Adam, lr 3.0e-4, alpha 6.1e-6, batch 16 (Optuna TPE, 30 trials)",97.75 ± 1.63,98.37 ± 2.78,95.65 ± 3.92,98.99 ± 1.78,96.92 ± 2.23,99.37 ± 0.83,99.24 ± 0.9,3.293
+10 bagged ANNs,ANN ensemble,AdaBoost + ANN ensembles,Bagging of 10 ANNs (15 ReLU neurons) on bootstrap samples,97.72 ± 1.82,97.6 ± 2.96,96.33 ± 3.94,98.55 ± 1.81,96.9 ± 2.49,99.55 ± 0.86,99.47 ± 0.92,7.819
+ANN 1x15 (paper),ANN,Reproduction,"Reference: 1 hidden layer x 15, sigmoid (Rahman et al., 2021)",97.65 ± 1.93,97.9 ± 3.0,95.87 ± 4.61,98.71 ± 1.9,96.79 ± 2.67,99.53 ± 0.92,99.44 ± 1.0,0.965
+10 ANNs averaged,ANN ensemble,AdaBoost + ANN ensembles,"Soft voting of 10 ANNs (15 ReLU neurons), different random starts",97.61 ± 1.87,97.71 ± 3.01,95.96 ± 4.43,98.6 ± 1.9,96.74 ± 2.57,99.54 ± 0.82,99.44 ± 0.92,7.362
+AdaBoost (200 stumps),Tree ensemble,AdaBoost,200 decision stumps (A2),97.54 ± 1.91,98.2 ± 2.33,95.19 ± 4.62,98.93 ± 1.37,96.61 ± 2.72,99.5 ± 0.74,99.36 ± 0.91,1.544
+ANN deep + Dropout (Keras),ANN,Deep ANN (Keras),"2 layers (30, 15), ReLU, Dropout 0.414, SGD lr 0.00889, batch 16, 100 epochs (Random Search)",97.05 ± 2.14,96.74 ± 3.95,95.5 ± 4.72,97.99 ± 2.46,96.01 ± 2.94,99.48 ± 0.82,99.34 ± 0.97,14.836
+XGBoost (tuned),Tree ensemble,Gradient Boosting / XGBoost,"200 trees, depth 4, lr 0.1 (Grid Search)",96.94 ± 2.21,97.35 ± 3.01,94.44 ± 4.92,98.43 ± 1.8,95.79 ± 3.07,99.36 ± 0.89,99.21 ± 1.0,0.377
+ANN decorrelated features,ANN,Bagging + feature selection,"Paper ANN without redundant features (|corr| > 0.95, inside each fold)",96.87 ± 2.25,96.89 ± 3.41,94.83 ± 5.64,98.1 ± 2.14,95.72 ± 3.21,99.4 ± 1.07,99.29 ± 1.12,1.089
+Gradient Boosting,Tree ensemble,Gradient Boosting / XGBoost,Default settings,96.56 ± 2.35,96.42 ± 3.2,94.36 ± 4.64,97.87 ± 1.94,95.32 ± 3.22,99.16 ± 1.09,98.93 ± 1.32,0.98
+Random Forest,Tree ensemble,Comparison (Random Forest),"300 trees, default settings",96.06 ± 2.2,96.16 ± 3.64,93.32 ± 4.34,97.7 ± 2.26,94.65 ± 2.98,99.08 ± 1.19,98.9 ± 1.27,1.437
+Bagging (100 trees),Tree ensemble,Bagging,100 unpruned trees (B0),96.03 ± 2.86,95.96 ± 3.96,93.43 ± 5.84,97.59 ± 2.41,94.57 ± 4.0,98.86 ± 1.38,98.59 ± 1.57,1.256
+ANN top-10 features,ANN,Bagging + feature selection,"Paper ANN on the 10 best features (ANOVA F, selected inside each fold)",93.46 ± 2.99,91.18 ± 5.45,91.73 ± 5.8,94.51 ± 3.66,91.28 ± 3.97,98.57 ± 1.43,98.17 ± 1.66,0.693

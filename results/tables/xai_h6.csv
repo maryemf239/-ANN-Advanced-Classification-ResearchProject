@@ -1,0 +1,6 @@
+,result
+share of SHAP importance on size/shape features,"ANN 1x15 (paper): 70.6%, Robust ANN (ours): 76.2%, Random Forest: 90.9%, XGBoost (tuned): 77.0%"
+H6 part 1: size/shape dominate every model,yes
+paper ANN vs trees,"Random Forest: overlap 1/5, Spearman 0.75, XGBoost (tuned): overlap 1/5, Spearman 0.25"
+H6 part 2: ANN and trees agree (overlap >= 3 and Spearman >= 0.6),no
+H6 verdict,partly supported

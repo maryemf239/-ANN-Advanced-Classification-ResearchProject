@@ -1,0 +1,6 @@
+ANN 1x15 (paper),Robust ANN (ours),Random Forest,XGBoost (tuned)
+radius_mean,area_worst,concave_points_mean,concave_points_worst
+radius_se,smoothness_worst,concave_points_worst,concave_points_mean
+smoothness_worst,radius_worst,perimeter_worst,area_se
+perimeter_mean,concave_points_mean,radius_worst,area_worst
+area_worst,radius_mean,area_worst,texture_worst

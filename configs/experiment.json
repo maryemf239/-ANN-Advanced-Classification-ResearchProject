@@ -1,0 +1,36 @@
+{
+  "data_path": "data/wdbc.data",
+  "positive_class": "M (malignant) = 1",
+  "protocol": {
+    "seeds": [0, 1, 2, 3, 4],
+    "n_folds": 10,
+    "stratified": true
+  },
+  "robustness": {
+    "noise_levels_std": [0, 0.1, 0.25, 0.5, 0.75, 1.0],
+    "missing_levels": [0, 0.05, 0.10, 0.20, 0.30, 0.40],
+    "train_fractions": [0.25, 0.50, 0.75, 1.0],
+    "benchmark_noise_levels_std": [0.5, 1.0],
+    "benchmark_missing_levels": [0.2, 0.4]
+  },
+  "robust_ann": {
+    "hidden_layer_sizes": [15],
+    "activation": "logistic",
+    "noise_std": 0.3,
+    "mask_prob": 0.10,
+    "n_copies": 5,
+    "sensitivity_noise_std": [0.1, 0.6]
+  },
+  "xai": {
+    "test_size": 0.3,
+    "split_seed": 0,
+    "permutation_repeats": 20,
+    "shap_background": 50,
+    "shap_nsamples": 1000
+  },
+  "fast_mode": {
+    "seeds": [0],
+    "n_folds": 5,
+    "note": "Used only by --fast to check that the code runs; never for reported results."
+  }
+}

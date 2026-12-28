@@ -1,0 +1,4 @@
+,result
+"clean accuracy, robust minus paper ANN (H7b: no cost)",+0.24 pts (p = 0.627)
+extra accuracy kept under noise 1.0 std (H7a),-0.60 pts
+extra accuracy kept with 40% missing (H7a),-0.07 pts
